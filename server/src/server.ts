@@ -15,7 +15,14 @@ dotenv.config();
 
 connectDB()
   .then(() => {
-    app.use(cors());
+    app.use(
+      cors({
+        origin: "*",
+        allowedHeaders: ["Content-Type", "Authorization"],
+        methods: ["GET", "POST", "PUT", "DELETE"],
+        credentials: true,
+      })
+    );
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
     app.get("/", (req, res) => {

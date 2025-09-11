@@ -69,8 +69,10 @@ export default async function request({
           },
         };
     }
-    const normalized = path.startsWith("/") ? path.slice(1) : path;
-    const res = await fetch(`${BASE_URL}/${normalized}`, options);
+    const res = await fetch(
+      `${BASE_URL}${path.trim().toLowerCase()}`,
+      options
+    );
     const data = await res.json();
 
     if (!res.ok) {

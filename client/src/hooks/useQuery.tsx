@@ -6,13 +6,13 @@ function useQuery<T>(func: () => Promise<T>) {
   const [data, setData] = useState<T | null>(null);
 
   useEffect(() => {
-    let isMounted = true; 
+    let isMounted = true;
 
     const handleReqFunc = async () => {
       try {
         setPending(true);
         setError(null);
-        const result = await func();
+        const result: T = await func();
         if (isMounted) {
           setData(result);
         }
@@ -32,7 +32,7 @@ function useQuery<T>(func: () => Promise<T>) {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [func]);
 
   return { pending, error, data };
 }
